@@ -1,0 +1,35 @@
+# ──────────────────────────────────────────────
+# Persona Engine — Global Settings
+# ──────────────────────────────────────────────
+# This file controls how personas are loaded,
+# switched, and which AI model powers them.
+
+# Which persona loads when you start fresh
+default_persona: default
+
+# Say any of these to go back to your default persona
+# (Like a reset button — clears the current persona)
+reset_triggers:
+  - "chill"
+  - "reset"
+  - "back to normal"
+  - "default mode"
+
+# Say any of these to switch to a more powerful thinking model
+# (Great for planning, strategy, or complex problems)
+upgrade_triggers:
+  - "lock in"
+  - "let's think"
+  - "planning mode"
+
+# AI models — which brains power your personas
+models:
+  default: anthropic/claude-sonnet-4-6       # Everyday use — fast, smart, affordable
+  planning: anthropic/claude-opus-4-6        # Deep thinking — slower but thorough
+
+# Context isolation levels (see docs/isolation.md)
+# Each persona can set its own level:
+#   open       — Full access to everything
+#   work-safe  — Filters out personal/sensitive content
+#   adult-only — Restricted to verified adults
+#   hard       — Complete isolation, no cross-persona bleed

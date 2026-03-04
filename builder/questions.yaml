@@ -1,0 +1,68 @@
+# ──────────────────────────────────────────────
+# Persona Builder — Question Bank
+# ──────────────────────────────────────────────
+# Each step gathers one aspect of the persona.
+# The builder asks these one at a time, in order.
+
+steps:
+  - id: name
+    question: "What should we call this persona? Give it a short name — like 'Nanny', 'Coach', or 'Work Mode'."
+    generates:
+      - id
+      - name
+    required: true
+
+  - id: purpose
+    question: "What does this persona do? Describe its job in a sentence or two."
+    generates:
+      - description
+    follow_up: "Can you give me 3-5 specific things it handles?"
+    required: true
+
+  - id: voice
+    question: "How should it talk? Warm? Professional? Playful? Strict? Think about the vibe you want."
+    generates:
+      - voice
+      - tone
+    follow_up: "Give me a few example phrases it would say — things you'd actually want to hear from it."
+    required: true
+
+  - id: triggers
+    question: "What words or phrases should activate this persona? For example: 'nanny mode', 'hey coach', 'work time'."
+    generates:
+      - triggers
+    required: true
+
+  - id: context
+    question: "What information does this persona need to do its job? Names, schedules, preferences — anything it should just *know*."
+    generates:
+      - context.md
+    follow_up: "Let's go through each piece. What's the first thing it should know?"
+    required: false
+
+  - id: tools
+    question: "What tools or services should it use? Calendar, reminders, email, notes — whatever helps it do its job."
+    generates:
+      - tools.md
+    required: false
+
+  - id: schedule
+    question: "Are there things it should do on a schedule? Daily reminders, weekly check-ins, monthly reviews?"
+    generates:
+      - tasks.md
+    follow_up: "For each one, what time and how often?"
+    required: false
+
+  - id: boundaries
+    question: "What should this persona NEVER do? Any hard limits or topics to avoid?"
+    generates:
+      - boundaries
+      - isolation
+    required: true
+
+  - id: model
+    question: "Should it use the default AI model, or do you want a specific one? (Default works great for most personas.)"
+    generates:
+      - model
+    default: "default"
+    required: false

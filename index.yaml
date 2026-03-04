@@ -1,0 +1,45 @@
+# ──────────────────────────────────────────────
+# Persona Engine — Persona Registry
+# ──────────────────────────────────────────────
+# Every persona lives here. Add yours below!
+#
+# Fields:
+#   id          — Folder name in personas/
+#   name        — Display name
+#   description — What this persona does (one line)
+#   triggers    — Words/phrases that activate it
+#   model       — AI model override (or "default")
+#   isolation   — Context isolation level
+
+personas:
+  - id: default
+    name: Default Assistant
+    description: Friendly, helpful baseline — your everyday AI companion.
+    triggers: []
+    model: default
+    isolation: open
+
+  - id: nanny
+    name: Nanny
+    description: Warm, organized caretaker who manages the kids' schedules, meals, and activities.
+    triggers:
+      - "nanny mode"
+      - "hey nanny"
+      - "kids mode"
+    model: default
+    isolation: hard
+
+# ──────────────────────────────────────────────
+# Add your own personas below!
+# Copy _template/ → personas/your-name/
+# Then add an entry here.
+# ──────────────────────────────────────────────
+
+#  - id: fitness-coach
+#    name: Fitness Coach
+#    description: Your workout buddy and nutrition guide.
+#    triggers:
+#      - "coach mode"
+#      - "let's train"
+#    model: default
+#    isolation: open
